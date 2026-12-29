@@ -1,0 +1,27 @@
+{
+  "start": "2026-02-01 00:00:00",
+  "end": "2026-11-30 00:00:00",
+  "universe": {
+    "theme": "decentralized-finance-defi",
+    "exclude": [
+      "dai",
+      "binance-staked-sol"
+    ]
+  },
+  "strategy": {
+    "selection": [
+      {
+        "name": "market_cap",
+        "top_n": 10
+      }
+    ],
+    "weighting": "equal"
+  },
+  "rebalancing": "monthly",
+  "initial_value": 100,
+  "fees_bps": 10,
+  "source": "csv",
+  "min_history": 90,
+  "risk_free_rate": 0.0,
+  "signal_lag": 0
+}
