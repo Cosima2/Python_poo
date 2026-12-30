@@ -1,4 +1,4 @@
-"""Nos scénarios. En ajouter un = ajouter un dictionnaire, sans toucher au package."""
+"""Fichier réunissant nos scénarios : en ajouter un = ajouter un dictionnaire, sans toucher au package."""
 
 # identifiants CoinGecko de grandes cryptos cotées contre USDT sur Binance, sans les stablecoins
 GRANDES_CRYPTOS = [
