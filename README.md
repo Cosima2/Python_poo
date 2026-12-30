@@ -1,7 +1,7 @@
 # Backtest de stratégies crypto long-only
 
-Projet de programmation orientée objet, Master 272, Université Paris Dauphine.
-Auteurs : Maël Coredo, Arthur Barthelemy, Cosima Icardent
+Ceci est un projet de programmation orientée objet, Master 272, Université Paris Dauphine.
+Auteurs : Maël Coredo, Arthur Barthelemy, Cosima Icardent-Schwengbeck
 
 Le package `crypto_backtest` reçoit un dictionnaire de configuration et renvoie le track record,
 les poids et les métriques d'une stratégie. Il couvre les indices de marché, les indices
