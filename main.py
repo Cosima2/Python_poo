@@ -1,6 +1,6 @@
-"""Le fichier main lance les scénarios de scenarios.py et enregistre les résultats dans results/.
-
-    python main.py                         tous les scénarios, à partir des CSV de data/
+"""Lance les scénarios de scenarios.py et enregistre les résultats dans results/.
+  
+      python main.py                         tous les scénarios, à partir des CSV de data/
     python main.py momentum indice_defi    seulement certains scénarios
     python main.py --api                   télécharge d'abord les données qui manquent
 """
