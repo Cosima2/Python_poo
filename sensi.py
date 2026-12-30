@@ -44,6 +44,7 @@ def day_before_signal() -> pd.DataFrame:
                      "difference": day_before - same_day})
     return pd.DataFrame(rows)
 
+
 def one_coin_excluded() -> pd.DataFrame:
     """Mesure ce que chaque résultat doit à un seul actif. Ce n'est pas une règle d'investissement."""
     rows = []
@@ -84,5 +85,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-
-
