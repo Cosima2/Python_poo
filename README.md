@@ -4,8 +4,8 @@ Ceci est un projet de programmation orientée objet, Master 272, Université Par
 Auteurs : Maël Coredo, Arthur Barthelemy, Cosima Icardent-Schwengbeck
 
 Le package `crypto_backtest` reçoit un dictionnaire de configuration et renvoie le track record,
-les poids et les métriques d'une stratégie. Il couvre les indices de marché, les indices
-thématiques et les stratégies quantitatives. Toute combinaison des trois s'écrit dans la
+les poids et les métriques d'une stratégie. Il couvre les 3 familles de stratégies sur crypto-actifs cotés sur binance : indices de marché, indices
+thématiques et stratégies quantitatives. Toute combinaison des trois s'écrit dans la
 configuration, sans nouveau code.
 
 ## Installation
@@ -20,13 +20,13 @@ pip install -r requirements.txt
 
 Sous macOS ou Linux : `python3 -m venv .venv` puis `source .venv/bin/activate`.
 
-## Utilisation
+## Comment l'utiliser
 
 ```powershell
-python main.py                        # tous les scénarios, à partir des CSV de data/, sans réseau
-python main.py momentum indice_defi   # seulement certains scénarios
-python sensibilite.py                 # tests de sensibilité, moins d'une minute
-python main.py --api                  # télécharge d'abord les données qui manquent
+python main.py                        # pour effectuer tous les scénarios, à partir des CSV de data/, sans réseau
+python main.py momentum indice_defi   # pour seulement certains scénarios
+python sensibilite.py                 # pour les tests de sensibilité, moins d'une minute
+python main.py --api                  # pour que ça télécharge d'abord les données qui manquent
 ```
 
 Les données sont fournies dans `data/` (dates de téléchargement dans `extraction.csv`) : la première
@@ -45,7 +45,7 @@ Les scénarios sont dans `scenarios.py`. Pour chacun, `results/<scénario>/` con
 `results/` contient aussi `comparaison.csv`, trois graphiques et les tableaux `sensibilite_*.csv`. Le
 comparatif et les graphiques ne sont réécrits que si tous les scénarios ont tourné.
 
-Avec `--api` et un dossier `data/` vide, compter plusieurs dizaines de minutes : CoinGecko accepte environ
+Gestion des limites de récupération des données : Avec `--api` et un dossier `data/` vide, compter plusieurs dizaines de minutes : CoinGecko accepte environ
 5 appels par minute sans clé, et il en faut un par actif. Une clé Demo gratuite accélère beaucoup
 (`$env:COINGECKO_API_KEY = "CG-..."`). Si le téléchargement s'interrompt, relancer la même commande.
 
@@ -56,8 +56,8 @@ from crypto_backtest import run_backtest
 from scenarios import SCENARIOS
 
 result = run_backtest(SCENARIOS["indice_marche"])
-print(result)                        # résumé lisible
-result.track_record                  # aussi : target_weights, effective_weights, trades, metrics
+print(result)                        # pour afficher le résumé lisible
+result.track_record                  # pour aussi afficher les métriques clés tel que : target_weights, effective_weights, trades, metrics
 result.to_csv("results/mon_test")
 ```
 
@@ -151,6 +151,7 @@ dont l'un pèse 60 % donnent moins de 3.
 
 ## Résultats
 
+Règle de base : 
 Du 01/02/2026 au 30/11/2026, rebalancement mensuel, frais de 10 points de base.
 
 | Scénario | Rendement | Volatilité | Sharpe | Max drawdown | Turnover moyen | Nombre effectif |
